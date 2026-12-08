@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MPI IPA Kelas 8 - Sistem Peredaran Darah</title>
+  <style>
+    :root {
+      --bg-app: #f4f7fb;
+      --bg-card: #ffffff;
+      --red-blood: #d92638;
+      --red-dark: #9e1422;
+      --red-light: #ffe8eb;
+      --blue-vein: #1d5bbf;
+      --blue-dark: #103b82;
+      --blue-light: #e6f0ff;
+      --green-health: #169c65;
+      --green-light: #e3f9ef;
+      --gold-accent: #f59e0b;
+      --gold-light: #fef3c7;
+      --text-main: #182232;
+      --text-muted: #526075;
+      --border-color: #dce4f0;
+      --shadow-sm: 0 4px 12px rgba(24, 34, 50, 0.06);
+      --shadow-md: 0 10px 25px rgba(24, 34, 50, 0.10);
+      --shadow-lg: 0 18px 40px rgba(24, 34, 50, 0.16);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, #102a56 0%, #8f1624 55%, #d92638 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2vw;
+    }
+
+    .login-wrapper {
+      width: min(1150px, 94vw);
+      height: min(640px, 90vh);
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .login-banner {
+      background: linear-gradient(160deg, #fff5f6 0%, #eef5ff 100%);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-right: 2px solid var(--border-color);
+    }
+
+    .badge-mapel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      width: fit-content;
+    }
+
+    .login-banner h1 {
+      font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+      line-height: 1.15;
+      color: var(--red-dark);
+      margin-top: 1rem;
+      font-weight: 900;
+    }
+
+    .login-banner h1 span {
+      color: var(--blue-dark);
+      display: block;
+      font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .login-hero-svg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5rem 0;
+    }
+
+    .heartbeat-anim {
+      animation: heartbeat 1.35s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.08); }
+      30% { transform: scale(0.98); }
+      45% { transform: scale(1.06); }
+      70% { transform: scale(1); }
+    }
+
+    .login-form-box {
+      padding: 2.5rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .login-form-box h2 {
+      font-size: 1.75rem;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+      font-weight: 800;
+    }
+
+    .login-form-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
+      font-size: 1.02rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 1.15rem;
+      border: 2.5px solid var(--border-color);
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.2s;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #f9fbff;
+    }
+
+    .form-input:focus {
+      border-color: var(--red-blood);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(217, 38, 56, 0.14);
+    }
+
+    .login-error {
+      background: var(--red-light);
+      color: var(--red-dark);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      display: none;
+      border-left: 4px solid var(--red-blood);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-blood), var(--red-dark));
+      color: #fff;
+      border: none;
+      padding: 16px 26px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 38, 56, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(217, 38, 56, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= MAIN APP LAYOUT (16:9 PID) ================= */
+    #app-container {
+      display: none;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    header.top-nav {
+      height: 74px;
+      min-height: 74px;
+      background: linear-gradient(90deg, #102a56 0%, #1d468c 45%, #a11726 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.4rem;
+      box-shadow: 0 4px 16px rgba(16, 42, 86, 0.25);
+      z-index: 50;
+      gap: 1rem;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: fit-content;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      display: block;
+    }
+
+    nav.main-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px;
+      border-radius: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--red-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .student-pill .absen-badge {
+      background: var(--gold-accent);
+      color: #182232;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ================= WORKSPACE SECTIONS ================= */
+    main.workspace {
+      flex: 1;
+      height: calc(100vh - 74px);
+      overflow-y: auto;
+      padding: 1.2rem 1.6rem;
+      position: relative;
+    }
+
+    .page-section {
+      display: none;
+      height: 100%;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .page-section.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 1.3rem 1.5rem;
+    }
+
+    /* ================= 1. IDENTITAS PAGE ================= */
+    .identitas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 1.4rem;
+      height: 100%;
+    }
+
+    .guru-profile-card {
+      background: linear-gradient(165deg, #ffffff 0%, #f1f6ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guru-avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-vein), var(--red-blood));
+      padding: 5px;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .guru-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-table {
+      width: 100%;
+      margin-top: 1.1rem;
+      text-align: left;
+      border-collapse: collapse;
+    }
+
+    .info-table td {
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border-color);
+      font-size: 1.02rem;
+    }
+
+    .info-table td:first-child {
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 38%;
+    }
+
+    .info-table td:last-child {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cp-tp-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+    }
+
+    .tp-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 0.6rem;
+    }
+
+    .tp-item {
+      background: #f8fbff;
+      border: 2px solid #dbe7fa;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .tp-num {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue-vein);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* ================= 2. MATERI PAGE ================= */
+    .materi-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .materi-tab-btn {
+      flex: 1;
+      min-width: 175px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .materi-tab-btn:hover {
+      border-color: var(--red-blood);
+      transform: translateY(-2px);
+    }
+
+    .materi-tab-btn.active {
+      background: linear-gradient(135deg, var(--red-blood), var(--red-dark));
+      color: #ffffff;
+      border-color: var(--red-dark);
+      box-shadow: 0 8px 18px rgba(217, 38, 56, 0.28);
+    }
+
+    .materi-panel {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .materi-panel.active {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Sub-materi A: Pengertian & Tahukah Kamu */
+    .pengertian-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.2rem;
+      height: 100%;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .fact-card {
+      border-radius: 18px;
+      padding: 1.2rem;
+      border: 2.5px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fact-card.red {
+      background: #fff5f6;
+      border-color: #f8b4bc;
+    }
+
+    .fact-card.gold {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .fact-big-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    /* Sub-materi B: Komponen Utama Interaktif */
+    .komponen-utama-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.3rem;
+      height: 100%;
+    }
+
+    .organ-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .organ-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 2.5px solid var(--border-color);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .organ-btn.active {
+      border-color: var(--red-blood);
+      background: #fff5f6;
+      box-shadow: var(--shadow-md);
+    }
+
+    .vessel-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .vessel-pill {
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      background: #f9fbff;
+    }
+
+    /* Sub-materi C: Komponen Darah */
+    .blood-comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .blood-card {
+      border-radius: 20px;
+      padding: 1.2rem;
+      border: 2.5px solid var(--border-color);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .blood-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .blood-card .cell-visual {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Sub-materi D: Jalur Peredaran Darah Simulasi */
+    .jalur-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.2rem;
+      height: 100%;
+    }
+
+    .sim-canvas-box {
+      background: #0f1c34;
+      border-radius: 20px;
+      padding: 1rem;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border: 3px solid #243b66;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #fff;
+    }
+
+    .sim-btn.kecil { background: var(--blue-vein); }
+    .sim-btn.besar { background: var(--red-blood); }
+    .sim-btn.semua { background: var(--green-health); }
+    .sim-btn.active-mode { outline: 3px solid #fde047; transform: scale(1.04); }
+
+    .flow-dash-red {
+      stroke-dasharray: 12 10;
+      animation: flowAnim 1.1s linear infinite;
+    }
+
+    .flow-dash-blue {
+      stroke-dasharray: 12 10;
+      animation: flowAnim 1.1s linear infinite;
+    }
+
+    @keyframes flowAnim {
+      to { stroke-dashoffset: -44; }
+    }
+
+    /* Sub-materi E: Tips Kesehatan */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .tip-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf7 100%);
+      border: 2.5px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 1.3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tip-icon-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--green-health);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 16px rgba(22, 156, 101, 0.28);
+    }
+
+    /* ================= 3. GAME EDUKASI (1P & 2P PID) ================= */
+    .game-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: #edf2f9;
+      padding: 5px;
+      border-radius: 12px;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--blue-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(16, 59, 130, 0.25);
+    }
+
+    .game-selector-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .game-menu-card {
+      background: #ffffff;
+      border: 3px solid var(--border-color);
+      border-radius: 22px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .game-menu-card:hover {
+      border-color: var(--red-blood);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .game-arena {
+      display: none;
+      flex: 1;
+      height: calc(100% - 72px);
+      gap: 14px;
+    }
+
+    .game-arena.active {
+      display: grid;
+    }
+
+    .game-arena.mode-1p {
+      grid-template-columns: 1fr;
+    }
+
+    .game-arena.mode-2p {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .player-board {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 3px solid var(--blue-vein);
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .player-board.p2 {
+      border-color: var(--red-blood);
+    }
+
+    .player-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .p-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .p-badge.p1 { background: var(--blue-vein); }
+    .p-badge.p2 { background: var(--red-blood); }
+
+    .p-score {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .game-prompt-box {
+      background: #f4f8ff;
+      border: 2px solid #d5e3fa;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .game-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .game-opt-btn {
+      background: #ffffff;
+      border: 2.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.12s;
+      color: var(--text-main);
+    }
+
+    .game-opt-btn:active {
+      transform: scale(0.96);
+    }
+
+    .game-opt-btn.correct {
+      background: var(--green-light) !important;
+      border-color: var(--green-health) !important;
+      color: #0b5e3c !important;
+    }
+
+    .game-opt-btn.wrong {
+      background: var(--red-light) !important;
+      border-color: var(--red-blood) !important;
+      color: var(--red-dark) !important;
+    }
+
+    /* Puzzle / Urutan Interaktif */
+    .puzzle-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .puzzle-slot {
+      min-height: 44px;
+      border: 2px dashed #9bb3d9;
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fbff;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .puzzle-slot.filled {
+      border-style: solid;
+      border-color: var(--green-health);
+      background: var(--green-light);
+    }
+
+    .puzzle-pieces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .puzzle-piece-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2.5px solid var(--blue-vein);
+      background: #eef5ff;
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .puzzle-piece-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* ================= 4. SOAL LATIHAN PAGE ================= */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.2rem;
+      height: 100%;
+    }
+
+    .quiz-scroll-area {
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .soal-card {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.1rem 1.3rem;
+    }
+
+    .soal-q {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .pg-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pg-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: all 0.15s;
+    }
+
+    .pg-label:hover {
+      background: #f4f8ff;
+      border-color: var(--blue-vein);
+    }
+
+    .pg-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red-blood);
+    }
+
+    .isian-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .isian-input:focus {
+      border-color: var(--blue-vein);
+    }
+
+    .pembahasan-tag {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .pembahasan-tag.benar {
+      display: block;
+      background: var(--green-light);
+      color: #0b5e3c;
+    }
+
+    .pembahasan-tag.salah {
+      display: block;
+      background: var(--red-light);
+      color: var(--red-dark);
+    }
+
+    /* ================= 5. REFLEKSI PAGE ================= */
+    .refleksi-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.3rem;
+      height: 100%;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #f8fbff;
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .emoji-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .emoji-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .emoji-btn.selected {
+      background: var(--gold-light);
+      border-color: var(--gold-accent);
+      transform: scale(1.08);
+    }
+
+    .habit-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .habit-check input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green-health);
+    }
+
+    /* ================= MODAL / OVERLAY ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 2rem;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 2rem 2.4rem;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      border: 4px solid var(--gold-accent);
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 1024px) {
+      .login-wrapper { grid-template-columns: 1fr; height: auto; }
+      .login-banner { display: none; }
+      .identitas-grid, .pengertian-layout, .komponen-utama-layout, .jalur-layout, .quiz-layout, .refleksi-grid {
+        grid-template-columns: 1fr;
+      }
+      .blood-comp-grid, .tips-grid, .game-selector-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+  <section id="login-screen">
+    <div class="login-wrapper">
+      <div class="login-banner">
+        <div>
+          <span class="badge-mapel">🔬 IPA | BIOLOGI • KELAS 8 SEMESTER 1</span>
+          <h1>
+            <span>Media Pembelajaran Interaktif (MPI)</span>
+            SISTEM PEREDARAN DARAH
+          </h1>
+          <p style="margin-top: 8px; color: #334155; font-weight: 600; font-size: 1.05rem;">
+            Mengalirkan Kehidupan ke Seluruh Tubuh • Eksplorasi Anatomi, Simulasi Aliran Darah, & Duel Edukasi 2 Pemain!
+          </p>
+        </div>
+
+        <div class="login-hero-svg">
+          <svg width="240" height="220" viewBox="0 0 240 220" class="heartbeat-anim">
+            <defs>
+              <radialGradient id="heartGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ff5a6e"/>
+                <stop offset="55%" stop-color="#d92638"/>
+                <stop offset="100%" stop-color="#870d1a"/>
+              </radialGradient>
+              <linearGradient id="veinBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <!-- Vena Kava Superior -->
+            <path d="M88 20 L88 72 L106 72 L106 20 Z" fill="url(#veinBlue)" rx="6"/>
+            <!-- Aorta Lengkung -->
+            <path d="M112 72 C112 24, 165 24, 165 65 L146 65 C146 44, 130 44, 130 72 Z" fill="#ef4444"/>
+            <rect x="124" y="16" width="10" height="22" rx="4" fill="#ef4444"/>
+            <rect x="140" y="18" width="10" height="22" rx="4" fill="#ef4444"/>
+            <!-- Arteri Pulmonalis -->
+            <path d="M116 74 L178 60 L182 76 L124 90 Z" fill="url(#veinBlue)"/>
+            <!-- Badan Jantung -->
+            <path d="M120 68 C85 45, 45 78, 56 125 C66 168, 114 195, 132 202 C152 190, 188 155, 184 112 C180 74, 146 54, 120 68 Z" fill="url(#heartGrad)"/>
+            <!-- Pembuluh Koroner -->
+            <path d="M112 85 Q104 128 92 165 M126 92 Q142 132 146 172 M108 118 L82 135 M134 122 L162 138" stroke="#fca5a5" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M118 88 Q116 135 118 182" stroke="#60a5fa" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 10px 16px; border-radius: 14px; border: 1.5px solid #dce4f0;">
+          <span style="font-weight: 700; color: #1e293b; font-size: 0.92rem;">👨‍🏫 Guru Pengampu: <strong>Fauzi Ramadhani</strong></span>
+          <span style="font-weight: 800; color: #d92638; font-size: 0.9rem;">Layar PID 16:9 Ready</span>
+        </div>
+      </div>
+
+      <div class="login-form-box">
+        <h2>Selamat Datang, Siswa! 👋</h2>
+        <p>Silakan masukkan <strong>Nama Lengkap</strong> dan <strong>Nomor Absen</strong> sebelum memulai pembelajaran.</p>
+
+        <div id="login-error" class="login-error">⚠️ Nama Siswa dan Nomor Absen wajib diisi terlebih dahulu!</div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="input-nama">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" class="form-input" placeholder="Contoh: Ahmad Rizky Pratama" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-absen">Nomor Absen</label>
+            <input type="number" id="input-absen" class="form-input" placeholder="Contoh: 12" min="1" max="60" />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
+            🚀 Mulai Belajar Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. APLIKASI UTAMA ==================== -->
+  <div id="app-container">
+    <header class="top-nav">
+      <div class="brand-area">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#d92638">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Sistem Peredaran Darah</h1>
+          <span>MPI IPA Kelas 8 • Semester 1</span>
+        </div>
+      </div>
+
+      <nav class="main-menu" aria-label="Menu Utama">
+        <button class="nav-btn active" data-target="sec-identitas" onclick="switchPage('sec-identitas', this)">👨‍🏫 Identitas</button>
+        <button class="nav-btn" data-target="sec-materi" onclick="switchPage('sec-materi', this)">🫀 Materi</button>
+        <button class="nav-btn" data-target="sec-game" onclick="switchPage('sec-game', this)">🎮 Game Edukasi</button>
+        <button class="nav-btn" data-target="sec-latihan" onclick="switchPage('sec-latihan', this)">📝 Soal Latihan</button>
+        <button class="nav-btn" data-target="sec-refleksi" onclick="switchPage('sec-refleksi', this)">🌟 Refleksi</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="student-pill" title="Siswa Aktif">
+          <span>👤 <span id="display-nama">Siswa</span></span>
+          <span class="absen-badge">Absen <span id="display-absen">-</span></span>
+        </div>
+        <button id="btn-audio" class="icon-btn" onclick="toggleAudio()" title="Musik & Efek Suara">🔊</button>
+        <button class="icon-btn" onclick="logoutStudent()" title="Ganti Siswa / Keluar">🚪</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+
+      <!-- ==================== HALAMAN IDENTITAS ==================== -->
+      <section id="sec-identitas" class="page-section active">
+        <div class="identitas-grid">
+          <div class="card guru-profile-card">
+            <div class="guru-avatar">
+              <div class="guru-avatar-inner">
+                <svg width="78" height="78" viewBox="0 0 64 64">
+                  <circle cx="32" cy="22" r="13" fill="#1d5bbf"/>
+                  <path d="M12 56 C12 41, 52 41, 52 56 Z" fill="#d92638"/>
+                  <rect x="27" y="36" width="10" height="14" rx="2" fill="#ffffff"/>
+                </svg>
+              </div>
+            </div>
+            <span style="background: var(--blue-light); color: var(--blue-dark); padding: 5px 14px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;">PENGEMBANG & GURU PENGAMPU</span>
+            <h2 style="font-size: 1.75rem; margin-top: 8px; color: var(--text-main); font-weight: 900;">Fauzi Ramadhani</h2>
+            <p style="color: var(--red-blood); font-weight: 800; font-size: 1.05rem;">Guru Ilmu Pengetahuan Alam (IPA)</p>
+
+            <table class="info-table">
+              <tr>
+                <td>Mata Pelajaran</td>
+                <td>Ilmu Pengetahuan Alam (IPA)</td>
+              </tr>
+              <tr>
+                <td>Kelas / Semester</td>
+                <td>VIII (Delapan) / Semester 1</td>
+              </tr>
+              <tr>
+                <td>Topik Utama</td>
+                <td>Sistem Peredaran Darah Manusia</td>
+              </tr>
+              <tr>
+                <td>Mode Media</td>
+                <td>Papan Interaktif Digital (16:9 Touch)</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="card cp-tp-box">
+            <div style="background: linear-gradient(135deg, #fff5f6, #ffe8eb); border-left: 6px solid var(--red-blood); padding: 1.1rem 1.3rem; border-radius: 14px;">
+              <h3 style="color: var(--red-dark); font-size: 1.2rem; margin-bottom: 6px;">🎯 Capaian Pembelajaran (CP)</h3>
+              <p style="font-size: 1.02rem; line-height: 1.5; font-weight: 600; color: #2b3545;">
+                Peserta didik mampu memahami struktur dan fungsi sistem peredaran darah pada manusia, menganalisis mekanisme peredaran darah kecil dan peredaran darah besar, serta mengaitkannya dengan upaya menjaga kesehatan sistem sirkulasi dalam kehidupan sehari-hari.
+              </p>
+            </div>
+
+            <div>
+              <h3 style="color: var(--blue-dark); font-size: 1.2rem; margin-bottom: 4px;">📌 Tujuan Pembelajaran (TP)</h3>
+              <ul class="tp-list">
+                <li class="tp-item">
+                  <span class="tp-num">1</span>
+                  <span>Menjelaskan pengertian serta fungsi utama sistem peredaran darah bagi tubuh manusia.</span>
+                </li>
+                <li class="tp-item">
+                  <span class="tp-num">2</span>
+                  <span>Mengidentifikasi 3 komponen utama sistem peredaran darah: Jantung, Pembuluh Darah (Arteri, Vena, Kapiler), dan Darah.</span>
+                </li>
+                <li class="tp-item">
+                  <span class="tp-num">3</span>
+                  <span>Membedakan karakteristik dan fungsi komponen darah: Eritrosit, Leukosit, Trombosit, dan Plasma Darah.</span>
+                </li>
+                <li class="tp-item">
+                  <span class="tp-num">4</span>
+                  <span>Menjelaskan alur Peredaran Darah Kecil (paru-paru) dan Peredaran Darah Besar (seluruh tubuh).</span>
+                </li>
+                <li class="tp-item" style="grid-column: span 2;">
+                  <span class="tp-num">5</span>
+                  <span>Menerapkan 5 kebiasaan pola hidup sehat untuk menjaga kesehatan jantung dan pembuluh darah.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="margin-top: auto; display: flex; justify-content: flex-end;">
+              <button class="btn-primary" onclick="switchPage('sec-materi', document.querySelector('[data-target=sec-materi]'))">
+                Lanjut ke Materi Pembelajaran ➡️
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN MATERI ==================== -->
+      <section id="sec-materi" class="page-section">
+        <div class="materi-tabs">
+          <button class="materi-tab-btn active" onclick="switchMateriTab('tab-pengertian', this)">📖 1. Pengertian & Fakta</button>
+          <button class="materi-tab-btn" onclick="switchMateriTab('tab-utama', this)">🫀 2. Komponen Utama</button>
+          <button class="materi-tab-btn" onclick="switchMateriTab('tab-darah', this)">🩸 3. Komponen Darah</button>
+          <button class="materi-tab-btn" onclick="switchMateriTab('tab-jalur', this)">🔄 4. Jalur Peredaran</button>
+          <button class="materi-tab-btn" onclick="switchMateriTab('tab-tips', this)">💚 5. Tips Kesehatan</button>
+        </div>
+
+        <!-- TAB A: PENGERTIAN & TAHUKAH KAMU -->
+        <div id="tab-pengertian" class="materi-panel active">
+          <div class="pengertian-layout">
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span style="background: var(--red-light); color: var(--red-dark); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.9rem;">MENGALIRKAN KEHIDUPAN KE SELURUH TUBUH</span>
+                <h2 style="font-size: 1.75rem; margin: 10px 0; color: var(--text-main);">Apa itu Sistem Peredaran Darah?</h2>
+                <p style="font-size: 1.12rem; line-height: 1.65; color: #2b3545; font-weight: 600;">
+                  <strong>Sistem peredaran darah</strong> adalah sistem organ yang berfungsi mengedarkan darah ke seluruh tubuh untuk mengangkut <strong>oksigen (O₂)</strong>, <strong>sari makanan</strong>, <strong>hormon</strong>, dan zat lainnya, serta membawa <strong>sisa metabolisme (CO₂)</strong> untuk dikeluarkan dari tubuh.
+                </p>
+              </div>
+
+              <div class="fact-grid">
+                <div class="fact-card red">
+                  <div style="font-weight: 800; color: var(--red-blood); font-size: 1rem;">💡 TAHUKAH KAMU? (POMPA JANTUNG)</div>
+                  <div class="fact-big-num">5 Liter / Menit</div>
+                  <p style="font-size: 0.96rem; font-weight: 600; line-height: 1.4;">
+                    Jantung orang dewasa dapat memompa sekitar <strong>5 liter darah setiap menit</strong>, atau lebih dari <strong>7.000 liter setiap hari!</strong>
+                  </p>
+                </div>
+
+                <div class="fact-card gold">
+                  <div style="font-weight: 800; color: #b45309; font-size: 1rem;">💡 TAHUKAH KAMU? (KOMPOSISI DARAH)</div>
+                  <div class="fact-big-num" style="color: #b45309;">55% : 45%</div>
+                  <p style="font-size: 0.96rem; font-weight: 600; line-height: 1.4;">
+                    Darah terdiri dari sekitar <strong>55% plasma darah</strong> dan <strong>45% sel darah</strong>. Warna merah darah berasal dari <strong>hemoglobin</strong> dalam eritrosit.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(180deg, #f0f6ff 0%, #fff5f6 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+              <h3 style="color: var(--blue-dark); margin-bottom: 8px;">Peta Jaringan Sirkulasi Tubuh</h3>
+              <svg width="240" height="310" viewBox="0 0 240 310">
+                <!-- Siluet Tubuh Manusia -->
+                <circle cx="120" cy="36" r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                <path d="M88 68 C72 72, 58 105, 52 165 L68 168 L78 112 L84 185 L76 295 L98 295 L116 205 L124 205 L142 295 L164 295 L156 185 L162 112 L172 168 L188 165 C182 105, 168 72, 152 68 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                <!-- Pembuluh Arteri (Merah) -->
+                <path d="M120 102 L120 34 M120 102 L120 195 M120 112 L75 112 L60 162 M120 112 L165 112 L180 162 M120 195 L92 288 M120 195 L148 288" stroke="#d92638" stroke-width="3.5" fill="none" class="flow-dash-red"/>
+                <!-- Pembuluh Vena (Biru) -->
+                <path d="M125 102 L125 36 M125 102 L125 195 M125 116 L78 116 L63 162 M125 116 L162 116 L177 162 M125 195 L87 288 M125 195 L153 288" stroke="#1d5bbf" stroke-width="3" fill="none" class="flow-dash-blue"/>
+                <!-- Jantung di Dada -->
+                <path d="M122 95 C114 88, 104 96, 108 108 C110 118, 122 125, 125 127 C130 124, 140 116, 138 105 C136 95, 128 90, 122 95 Z" fill="#d92638" class="heartbeat-anim"/>
+              </svg>
+              <div style="display: flex; gap: 16px; margin-top: 8px; font-weight: 800; font-size: 0.92rem;">
+                <span style="color: var(--red-blood);">🔴 Darah Kaya Oksigen (O₂)</span>
+                <span style="color: var(--blue-vein);">🔵 Darah Kaya Karbon Dioksida (CO₂)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: KOMPONEN UTAMA -->
+        <div id="tab-utama" class="materi-panel">
+          <div class="komponen-utama-layout">
+            <div class="organ-selector-list">
+              <div class="organ-btn active" onclick="selectKomponenUtama('jantung', this)">
+                <div style="width: 56px; height: 56px; border-radius: 14px; background: var(--red-light); display: flex; align-items: center; justify-content: center; font-size: 1.9rem;">🫀</div>
+                <div>
+                  <h3 style="color: var(--red-dark); font-size: 1.2rem;">1. JANTUNG</h3>
+                  <p style="font-size: 0.96rem; color: var(--text-muted); font-weight: 600;">Pompa utama yang mendorong darah ke seluruh tubuh secara terus-menerus.</p>
+                </div>
+              </div>
+
+              <div class="organ-btn" onclick="selectKomponenUtama('pembuluh', this)">
+                <div style="width: 56px; height: 56px; border-radius: 14px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 1.9rem;">🩸</div>
+                <div>
+                  <h3 style="color: var(--blue-dark); font-size: 1.2rem;">2. PEMBULUH DARAH</h3>
+                  <p style="font-size: 0.96rem; color: var(--text-muted); font-weight: 600;">Jaringan pipa yang membawa darah dari dan ke jantung (Arteri, Vena, Kapiler).</p>
+                </div>
+              </div>
+
+              <div class="organ-btn" onclick="selectKomponenUtama('darah', this)">
+                <div style="width: 56px; height: 56px; border-radius: 14px; background: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 1.9rem;">🔬</div>
+                <div>
+                  <h3 style="color: #b45309; font-size: 1.2rem;">3. DARAH</h3>
+                  <p style="font-size: 0.96rem; color: var(--text-muted); font-weight: 600;">Cairan jaringan yang mengangkut berbagai zat penting ke seluruh tubuh.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="komponen-detail-box" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB C: KOMPONEN DARAH & FUNGSINYA -->
+        <div id="tab-darah" class="materi-panel">
+          <div class="blood-comp-grid">
+            <!-- Eritrosit -->
+            <div class="blood-card" style="border-color: #f8b4bc; background: linear-gradient(180deg, #fff 0%, #fff5f6 100%);" onclick="playTone(520, 'sine', 0.12)">
+              <div class="cell-visual" style="background: #ffe4e8;">
+                <svg width="96" height="96" viewBox="0 0 100 100">
+                  <circle cx="38" cy="40" r="24" fill="#d92638"/>
+                  <circle cx="38" cy="40" r="11" fill="#9e1422"/>
+                  <circle cx="68" cy="62" r="22" fill="#ef4444"/>
+                  <circle cx="68" cy="62" r="10" fill="#b91c1c"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="color: var(--red-dark); font-size: 1.22rem;">ERITROSIT</h3>
+                <span style="font-size: 0.88rem; font-weight: 800; color: var(--red-blood);">(SEL DARAH MERAH)</span>
+              </div>
+              <p style="font-size: 0.96rem; line-height: 1.48; color: #2b3545; font-weight: 600;">
+                Mengandung <strong>hemoglobin</strong> untuk mengangkut <strong>oksigen (O₂)</strong> dari paru-paru ke seluruh tubuh dan membawa sebagian <strong>CO₂</strong> kembali ke paru-paru.
+              </p>
+              <span style="background: var(--red-blood); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">Pengangkut O₂ & CO₂</span>
+            </div>
+
+            <!-- Leukosit -->
+            <div class="blood-card" style="border-color: #bfdbfe; background: linear-gradient(180deg, #fff 0%, #eff6ff 100%);" onclick="playTone(580, 'sine', 0.12)">
+              <div class="cell-visual" style="background: #dbeafe;">
+                <svg width="96" height="96" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="34" fill="#e0e7ff" stroke="#6366f1" stroke-width="3"/>
+                  <path d="M36 42 C32 32, 48 30, 50 40 C56 32, 68 40, 62 52 C68 62, 52 68, 46 58 C36 64, 30 52, 36 42 Z" fill="#6d28d9"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="color: var(--blue-dark); font-size: 1.22rem;">LEUKOSIT</h3>
+                <span style="font-size: 0.88rem; font-weight: 800; color: var(--blue-vein);">(SEL DARAH PUTIH)</span>
+              </div>
+              <p style="font-size: 0.96rem; line-height: 1.48; color: #2b3545; font-weight: 600;">
+                Berperan dalam <strong>sistem kekebalan tubuh</strong> untuk melawan kuman, virus, dan zat asing yang masuk ke dalam tubuh.
+              </p>
+              <span style="background: var(--blue-vein); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">Pertahanan Tubuh</span>
+            </div>
+
+            <!-- Trombosit -->
+            <div class="blood-card" style="border-color: #ddd6fe; background: linear-gradient(180deg, #fff 0%, #f5f3ff 100%);" onclick="playTone(640, 'sine', 0.12)">
+              <div class="cell-visual" style="background: #ede9fe;">
+                <svg width="96" height="96" viewBox="0 0 100 100">
+                  <polygon points="50,14 58,36 82,32 64,50 80,72 56,64 46,86 40,62 18,68 34,48 20,28 42,36" fill="#7c3aed"/>
+                  <circle cx="50" cy="50" r="10" fill="#4c1d95"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="color: #5b21b6; font-size: 1.22rem;">TROMBOSIT</h3>
+                <span style="font-size: 0.88rem; font-weight: 800; color: #7c3aed;">(KEPING DARAH)</span>
+              </div>
+              <p style="font-size: 0.96rem; line-height: 1.48; color: #2b3545; font-weight: 600;">
+                Berfungsi dalam proses <strong>pembekuan darah</strong> untuk mencegah perdarahan saat pembuluh darah mengalami luka.
+              </p>
+              <span style="background: #7c3aed; color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">Pembekuan Darah</span>
+            </div>
+
+            <!-- Plasma Darah -->
+            <div class="blood-card" style="border-color: #fde68a; background: linear-gradient(180deg, #fff 0%, #fffbeb 100%);" onclick="playTone(700, 'sine', 0.12)">
+              <div class="cell-visual" style="background: #fef3c7;">
+                <svg width="96" height="96" viewBox="0 0 100 100">
+                  <circle cx="36" cy="38" r="18" fill="#f59e0b" opacity="0.85"/>
+                  <circle cx="64" cy="42" r="15" fill="#fbbf24" opacity="0.9"/>
+                  <circle cx="48" cy="66" r="20" fill="#d97706" opacity="0.8"/>
+                  <circle cx="32" cy="33" r="5" fill="#fef3c7"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="color: #b45309; font-size: 1.22rem;">PLASMA DARAH</h3>
+                <span style="font-size: 0.88rem; font-weight: 800; color: #d97706;">(CAIRAN DARAH ~55%)</span>
+              </div>
+              <p style="font-size: 0.96rem; line-height: 1.48; color: #2b3545; font-weight: 600;">
+                Cairan yang membawa <strong>zat nutrisi, hormon, antibodi, zat sisa metabolisme</strong>, dan menjaga keseimbangan cairan tubuh.
+              </p>
+              <span style="background: #d97706; color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;">Pelarut & Nutrisi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB D: JALUR PEREDARAN DARAH (SIMULASI INTERAKTIF) -->
+        <div id="tab-jalur" class="materi-panel">
+          <div class="jalur-layout">
+            <div class="sim-canvas-box">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 800; font-size: 1.05rem;">🔬 Simulasi Aliran Peredaran Darah Ganda</span>
+                <span id="sim-status-label" style="background: #fde047; color: #182232; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;">Semua Jalur Aktif</span>
+              </div>
+
+              <svg id="circulation-svg" width="100%" height="295" viewBox="0 0 520 300">
+                <!-- Paru-Paru (Atas) -->
+                <g id="node-lungs">
+                  <path d="M245 22 C215 18, 195 45, 200 72 C205 84, 240 82, 248 72 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/>
+                  <path d="M275 22 C305 18, 325 45, 320 72 C315 84, 280 82, 272 72 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/>
+                  <text x="260" y="96" text-anchor="middle" fill="#fbcfe8" font-size="13" font-weight="bold">PARU-PARU (Pertukaran CO₂ ↔ O₂)</text>
+                </g>
+
+                <!-- Jantung 4 Ruang (Tengah) -->
+                <g id="node-heart" transform="translate(210, 118)">
+                  <rect x="0" y="0" width="100" height="84" rx="18" fill="#1e293b" stroke="#ffffff" stroke-width="2.5"/>
+                  <!-- Serambi Kanan (Atas Kiri Gambar) -->
+                  <rect x="6" y="6" width="42" height="34" rx="8" fill="#2563eb"/>
+                  <text x="27" y="21" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Serambi</text>
+                  <text x="27" y="32" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Kanan</text>
+                  <!-- Serambi Kiri (Atas Kanan Gambar) -->
+                  <rect x="52" y="6" width="42" height="34" rx="8" fill="#dc2626"/>
+                  <text x="73" y="21" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Serambi</text>
+                  <text x="73" y="32" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Kiri</text>
+                  <!-- Bilik Kanan (Bawah Kiri Gambar) -->
+                  <rect x="6" y="44" width="42" height="34" rx="8" fill="#1d4ed8"/>
+                  <text x="27" y="59" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Bilik</text>
+                  <text x="27" y="70" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Kanan</text>
+                  <!-- Bilik Kiri (Bawah Kanan Gambar) -->
+                  <rect x="52" y="44" width="42" height="34" rx="8" fill="#b91c1c"/>
+                  <text x="73" y="59" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Bilik</text>
+                  <text x="73" y="70" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Kiri</text>
+                </g>
+
+                <!-- Seluruh Tubuh (Bawah) -->
+                <g id="node-body">
+                  <rect x="175" y="242" width="170" height="42" rx="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                  <text x="260" y="261" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">SELURUH TUBUH</text>
+                  <text x="260" y="276" text-anchor="middle" fill="#cbd5e1" font-size="10">(Sel menerima O₂ & melepas CO₂)</text>
+                </g>
+
+                <!-- JALUR 1: PEREDARAN DARAH KECIL -->
+                <g id="path-kecil">
+                  <!-- Bilik Kanan -> Paru-paru (CO2 Biru) -->
+                  <path d="M216 178 C110 178, 110 52, 200 52" fill="none" stroke="#3b82f6" stroke-width="6" class="flow-dash-blue"/>
+                  <text x="86" y="112" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">Arteri Pulmonalis</text>
+                  <text x="86" y="126" fill="#60a5fa" font-size="10" text-anchor="middle">(Kaya CO₂)</text>
+
+                  <!-- Paru-paru -> Serambi Kiri (O2 Merah) -->
+                  <path d="M320 52 C410 52, 410 138, 310 138" fill="none" stroke="#ef4444" stroke-width="6" class="flow-dash-red"/>
+                  <text x="434" y="92" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">Vena Pulmonalis</text>
+                  <text x="434" y="106" fill="#f87171" font-size="10" text-anchor="middle">(Kaya O₂)</text>
+                </g>
+
+                <!-- JALUR 2: PEREDARAN DARAH BESAR -->
+                <g id="path-besar">
+                  <!-- Bilik Kiri -> Seluruh Tubuh (O2 Merah) -->
+                  <path d="M310 182 C425 182, 425 264, 345 264" fill="none" stroke="#ef4444" stroke-width="6" class="flow-dash-red"/>
+                  <text x="438" y="222" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">Arteri / Aorta</text>
+                  <text x="438" y="236" fill="#f87171" font-size="10" text-anchor="middle">(Kaya O₂)</text>
+
+                  <!-- Seluruh Tubuh -> Serambi Kanan (CO2 Biru) -->
+                  <path d="M175 264 C95 264, 95 138, 210 138" fill="none" stroke="#3b82f6" stroke-width="6" class="flow-dash-blue"/>
+                  <text x="84" y="206" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">Vena Kava</text>
+                  <text x="84" y="220" fill="#60a5fa" font-size="10" text-anchor="middle">(Kaya CO₂)</text>
+                </g>
+              </svg>
+
+              <div class="sim-controls">
+                <button class="sim-btn kecil" onclick="setCirculationMode('kecil', this)">1️⃣ Peredaran Darah Kecil</button>
+                <button class="sim-btn besar" onclick="setCirculationMode('besar', this)">2️⃣ Peredaran Darah Besar</button>
+                <button class="sim-btn semua active-mode" onclick="setCirculationMode('semua', this)">🔄 Tampilkan Semua</button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem; justify-content: space-between;">
+              <div class="card" style="border-left: 6px solid var(--blue-vein); background: #f4f8ff;">
+                <h3 style="color: var(--blue-dark); font-size: 1.15rem; margin-bottom: 6px;">1️⃣ PEREDARAN DARAH KECIL (PARU-PARU)</h3>
+                <p style="font-size: 0.98rem; line-height: 1.55; font-weight: 600;">
+                  • <strong>Bilik kanan</strong> memompa darah yang kaya <strong>CO₂</strong> menuju ke paru-paru.<br>
+                  • Di paru-paru, <strong>CO₂ dilepas</strong> dan <strong>O₂ diserap</strong> ke dalam darah.<br>
+                  • Darah kaya <strong>O₂</strong> kembali ke <strong>serambi kiri</strong> melalui <strong>vena pulmonalis</strong>.
+                </p>
+              </div>
+
+              <div class="card" style="border-left: 6px solid var(--red-blood); background: #fff5f6;">
+                <h3 style="color: var(--red-dark); font-size: 1.15rem; margin-bottom: 6px;">2️⃣ PEREDARAN DARAH BESAR (SELURUH TUBUH)</h3>
+                <p style="font-size: 0.98rem; line-height: 1.55; font-weight: 600;">
+                  • <strong>Bilik kiri</strong> memompa darah kaya <strong>O₂</strong> ke seluruh tubuh melalui <strong>arteri</strong>.<br>
+                  • Seluruh sel tubuh menerima <strong>O₂ & sari makanan</strong>, serta melepaskan <strong>CO₂ & sisa metabolisme</strong>.<br>
+                  • Darah yang kaya <strong>CO₂</strong> kembali ke <strong>serambi kanan</strong> melalui <strong>vena</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB E: TIPS MENJAGA KESEHATAN -->
+        <div id="tab-tips" class="materi-panel">
+          <div class="tips-grid">
+            <div class="tip-card">
+              <div class="tip-icon-circle">🥗</div>
+              <h3 style="color: #065f46; font-size: 1.1rem;">1. Makanan Bergizi Seimbang</h3>
+              <p style="font-size: 0.95rem; font-weight: 600; color: #1e293b; line-height: 1.45;">
+                Konsumsi makanan bergizi seimbang yang <strong>tinggi serat</strong> dan <strong>rendah lemak jenuh</strong> agar pembuluh darah tidak tersumbat kolesterol.
+              </p>
+              <span style="background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">Cegah Aterosklerosis</span>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon-circle">🏃‍♂️</div>
+              <h3 style="color: #065f46; font-size: 1.1rem;">2. Olahraga Teratur</h3>
+              <p style="font-size: 0.95rem; font-weight: 600; color: #1e293b; line-height: 1.45;">
+                Lakukan olahraga secara teratur minimal <strong>30 menit setiap hari</strong> untuk melatih kekuatan otot jantung dan melancarkan sirkulasi darah.
+              </p>
+              <span style="background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">Jantung Kuat</span>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon-circle">🚭</div>
+              <h3 style="color: #065f46; font-size: 1.1rem;">3. Hindari Rokok & Alkohol</h3>
+              <p style="font-size: 0.95rem; font-weight: 600; color: #1e293b; line-height: 1.45;">
+                Zat beracun pada rokok dan alkohol dapat merusak dinding pembuluh darah, menyempitkan arteri, dan memicu hipertensi.
+              </p>
+              <span style="background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">Pembuluh Sehat</span>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon-circle">💧</div>
+              <h3 style="color: #065f46; font-size: 1.1rem;">4. Minum Air Putih Cukup</h3>
+              <p style="font-size: 0.95rem; font-weight: 600; color: #1e293b; line-height: 1.45;">
+                Minum air putih yang cukup setiap hari menjaga kekentalan darah tetap ideal sehingga jantung memompa dengan ringan.
+              </p>
+              <span style="background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">Hidrasi Plasma</span>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon-circle">😴</div>
+              <h3 style="color: #065f46; font-size: 1.1rem;">5. Istirahat & Kelola Stres</h3>
+              <p style="font-size: 0.95rem; font-weight: 600; color: #1e293b; line-height: 1.45;">
+                Istirahat yang cukup dan kelola stres dengan baik agar tekanan darah dan detak jantung tetap stabil setiap hari.
+              </p>
+              <span style="background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">Tekanan Stabil</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN GAME EDUKASI (1P & 2P PID) ==================== -->
+      <section id="sec-game" class="page-section">
+        <div class="game-header-bar">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-weight: 900; font-size: 1.15rem; color: var(--text-main);">🎮 Arena Game Sirkulasi Darah</span>
+            <div class="mode-switch">
+              <button id="btn-mode-1p" class="mode-btn active" onclick="setGamePlayerMode(1)">👤 1 Player (Mandiri)</button>
+              <button id="btn-mode-2p" class="mode-btn" onclick="setGamePlayerMode(2)">👥 2 Player (Duel Layar Terbelah PID)</button>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="game-timer-pill" style="display: none; background: var(--gold-light); color: #92400e; padding: 7px 14px; border-radius: 10px; font-weight: 900; font-size: 1rem;">⏱️ Waktu: <span id="game-timer-val">60</span>s</span>
+            <button id="btn-back-games" class="btn-primary" style="display: none; padding: 9px 16px; font-size: 0.95rem; border-radius: 11px;" onclick="exitCurrentGame()">⬅️ Pilih Game Lain</button>
+          </div>
+        </div>
+
+        <!-- Menu Pilihan 4 Mini-Game -->
+        <div id="game-menu-grid" class="game-selector-cards">
+          <div class="game-menu-card" onclick="startMiniGame('adu-cepat')">
+            <div style="font-size: 3.2rem;">⚡</div>
+            <h3 style="font-size: 1.25rem; color: var(--red-dark);">1. Adu Cepat Kuis Sirkulasi</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 600;">
+              Jawab cepat pertanyaan seputar jantung, pembuluh darah, dan fungsi sel darah. Rebut poin tercepat!
+            </p>
+            <span class="btn-primary" style="width: 100%; padding: 11px; font-size: 1rem;">Mainkan ⚡</span>
+          </div>
+
+          <div class="game-menu-card" onclick="startMiniGame('pilih-gambar')">
+            <div style="font-size: 3.2rem;">🔬</div>
+            <h3 style="font-size: 1.25rem; color: var(--blue-dark);">2. Pilihan Gambar Anatomi</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 600;">
+              Cocokkan petunjuk fungsi dengan ilustrasi anatomi (Eritrosit, Leukosit, Trombosit, Jantung, Arteri, Vena).
+            </p>
+            <span class="btn-primary" style="width: 100%; padding: 11px; font-size: 1rem; background: linear-gradient(135deg, #1d5bbf, #103b82);">Mainkan 🔬</span>
+          </div>
+
+          <div class="game-menu-card" onclick="startMiniGame('susun-puzzle')">
+            <div style="font-size: 3.2rem;">🧩</div>
+            <h3 style="font-size: 1.25rem; color: var(--green-health);">3. Susun Puzzle Alur & Organ</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 600;">
+              Susun urutan jalur peredaran darah kecil, peredaran darah besar, serta struktur organ secara berurutan!
+            </p>
+            <span class="btn-primary" style="width: 100%; padding: 11px; font-size: 1rem; background: linear-gradient(135deg, #169c65, #0d6e46);">Mainkan 🧩</span>
+          </div>
+
+          <div class="game-menu-card" onclick="startMiniGame('sortir-cepat')">
+            <div style="font-size: 3.2rem;">🎯</div>
+            <h3 style="font-size: 1.25rem; color: #b45309;">4. Sortir Cepat O₂ vs CO₂</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 600;">
+              Klasifikasikan pembuluh darah dan ruang jantung ke kategori Darah Kaya O₂ (Merah) atau Kaya CO₂ (Biru)!
+            </p>
+            <span class="btn-primary" style="width: 100%; padding: 11px; font-size: 1rem; background: linear-gradient(135deg, #d97706, #92400e);">Mainkan 🎯</span>
+          </div>
+        </div>
+
+        <!-- Arena Bermain (1P atau 2P Split Screen) -->
+        <div id="game-arena" class="game-arena mode-1p">
+          <!-- Panel Pemain 1 -->
+          <div id="board-p1" class="player-board">
+            <div class="player-top-bar">
+              <span class="p-badge p1" id="p1-name-label">👤 Pemain 1</span>
+              <span class="p-score">Skor: <span id="p1-score">0</span></span>
+            </div>
+            <div id="p1-content" style="flex: 1; display: flex; flex-direction: column;"></div>
+          </div>
+
+          <!-- Panel Pemain 2 (Aktif pada mode 2P) -->
+          <div id="board-p2" class="player-board p2" style="display: none;">
+            <div class="player-top-bar">
+              <span class="p-badge p2">👥 Pemain 2 (Kanan)</span>
+              <span class="p-score">Skor: <span id="p2-score">0</span></span>
+            </div>
+            <div id="p2-content" style="flex: 1; display: flex; flex-direction: column;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN SOAL LATIHAN ==================== -->
+      <section id="sec-latihan" class="page-section">
+        <div class="quiz-layout">
+          <div class="quiz-scroll-area" id="quiz-questions-container">
+            <!-- 10 PG & 5 Isian dirender lewat JS -->
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);">
+            <div>
+              <span style="background: var(--blue-light); color: var(--blue-dark); padding: 5px 14px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;">EVALUASI KOMPETENSI</span>
+              <h2 style="font-size: 1.55rem; margin: 10px 0 6px;">Lembar Hasil Latihan</h2>
+              <p style="font-size: 0.96rem; color: var(--text-muted); font-weight: 600;">
+                Terdiri dari <strong>10 Soal Pilihan Ganda</strong> (bobot 7 poin) dan <strong>5 Soal Isian Singkat</strong> (bobot 6 poin). Total Skor Maksimal: <strong>100</strong>.
+              </p>
+
+              <div style="background: #ffffff; border: 2px solid var(--border-color); border-radius: 16px; padding: 1rem; margin-top: 1rem;">
+                <div style="font-weight: 700; color: var(--text-muted); font-size: 0.9rem;">Peserta Ujian:</div>
+                <div style="font-size: 1.15rem; font-weight: 900; color: var(--text-main);" id="eval-student-info">Siswa (Absen -)</div>
+
+                <div id="eval-score-box" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 2px dashed var(--border-color); text-align: center;">
+                  <div style="font-size: 0.95rem; font-weight: 800; color: var(--text-muted);">NILAI AKHIR KAMU</div>
+                  <div id="eval-total-score" style="font-size: 3.2rem; font-weight: 900; color: var(--red-blood); line-height: 1.1;">0</div>
+                  <div id="eval-detail-summary" style="font-size: 0.95rem; font-weight: 700; color: var(--green-health); margin-top: 4px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button class="btn-primary" style="width: 100%;" onclick="gradeQuiz()">
+                ✅ Periksa Jawaban & Selesai
+              </button>
+              <button class="mode-btn" style="width: 100%; background: #e2e8f0; color: #1e293b; padding: 12px;" onclick="resetQuiz()">
+                🔄 Ulangi Latihan Soal
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HALAMAN REFLEKSI ==================== -->
+      <section id="sec-refleksi" class="page-section">
+        <div class="refleksi-grid">
+          <div class="card" style="overflow-y: auto;">
+            <h2 style="font-size: 1.45rem; color: var(--blue-dark); margin-bottom: 4px;">🌟 Refleksi Pemahaman Materi</h2>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px; font-weight: 600;">
+              Pilih emotikon yang paling menggambarkan tingkat pemahamanmu pada setiap topik:
+            </p>
+
+            <div class="rating-row">
+              <span style="font-weight: 700; font-size: 0.96rem;">1. Pengertian & Komponen Utama (Jantung, Pembuluh, Darah)</span>
+              <div class="emoji-group" data-topic="Komponen Utama">
+                <button type="button" class="emoji-btn" onclick="selectEmoji(this, 'Perlu Belajar Lagi')">😕</button>
+                <button type="button" class="emoji-btn" onclick="selectEmoji(this, 'Cukup Paham')">🙂</button>
+                <button type="button" class="emoji-btn selected" onclick="selectEmoji(this, 'Sangat Paham')">🤩</button>
+              </div>
+            </div>
+
+            <div class="rating-row">
+              <span style="font-weight: 700; font-size: 0.96rem;">2. Komponen Darah (Eritrosit, Leukosit, Trombosit, Plasma)</span>
+              <div class="emoji-group" data-topic="Komponen Darah">
+                <button type="button" class="emoji-btn" onclick="selectEmoji(this, 'Perlu Belajar Lagi')">😕</button>
+                <button type="button" class="emoji-btn" onclick="selectEmoji(this, 'Cukup Paham')">🙂</button>
+                <button type="button" class="emoji-btn selected" onclick="selectEmoji(this, 'Sangat Paham')">🤩</button>
+              </div>
+            </div>
+
+            <div class="rating-row">
+              <span style="font-weight: 700; font-size: 0.96rem;">3. Jalur Peredaran Darah Kecil & Peredaran Darah Besar</span>
+              <div class="emoji-group" data-topic="Jalur Peredaran Darah">
+                <button type="button" class="emoji-btn" onclick="selectEmoji(this, 'Perlu Belajar Lagi')">😕</button>
+                <button type="button" class="emoji-btn" onclick="selectEmoji(this, 'Cukup Paham')">🙂</button>
+                <button type="button" class="emoji-btn selected" onclick="selectEmoji(this, 'Sangat Paham')">🤩</button>
+              </div>
+            </div>
+
+            <h3 style="font-size: 1.15rem; color: var(--green-health); margin: 14px 0 8px;">💚 Komitmen Kebiasaan Sehat Jantungku</h3>
+            <label class="habit-check"><input type="checkbox" class="habit-cb" value="Makan bergizi seimbang (tinggi serat, rendah lemak jenuh)" checked> 🥗 Makan makanan bergizi seimbang (tinggi serat, rendah lemak jenuh)</label>
+            <label class="habit-check"><input type="checkbox" class="habit-cb" value="Olahraga teratur minimal 30 menit setiap hari" checked> 🏃‍♂️ Olahraga teratur minimal 30 menit setiap hari</label>
+            <label class="habit-check"><input type="checkbox" class="habit-cb" value="Menghindari asap rokok dan alkohol" checked> 🚭 Menghindari asap rokok dan alkohol</label>
+            <label class="habit-check"><input type="checkbox" class="habit-cb" value="Minum air putih yang cukup setiap hari" checked> 💧 Minum air putih yang cukup setiap hari</label>
+            <label class="habit-check"><input type="checkbox" class="habit-cb" value="Istirahat cukup dan mengelola stres dengan baik" checked> 😴 Istirahat cukup dan mengelola stres dengan baik</label>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h2 style="font-size: 1.45rem; color: var(--red-dark); margin-bottom: 6px;">✍️ Catatan Refleksi Diri Siswa</h2>
+              <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px; font-weight: 600;">
+                Tuliskan pengalaman belajarmu hari ini untuk disimpan ke Kartu Refleksi Digital.
+              </p>
+
+              <div class="form-group">
+                <label for="ref-learned">1. Hal baru apa yang kamu pelajari hari ini tentang Sistem Peredaran Darah?</label>
+                <textarea id="ref-learned" class="form-input" rows="3" placeholder="Contoh: Saya jadi tahu bahwa bilik kiri memompa darah kaya O2 ke seluruh tubuh..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="ref-action">2. Kebiasaan apa yang akan segera kamu terapkan untuk menjaga kesehatan jantungmu?</label>
+                <textarea id="ref-action" class="form-input" rows="3" placeholder="Contoh: Saya akan rutin olahraga 30 menit dan mengurangi makanan berlemak..."></textarea>
+              </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" onclick="showReflectionCard()">
+              🏅 Simpan & Tampilkan Kartu Refleksi Siswa
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL HASIL / KARTU REFLEKSI ==================== -->
+  <div id="global-modal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-card" id="modal-content-box" onclick="event.stopPropagation()">
+      <!-- Diisi dinamis -->
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API (EFEK SUARA SENTUH & MUSIK LATAR LEMBUT TANPA URL EKSTERNAL)
+       ========================================================================= */
+    let audioCtx = null;
+    let isMuted = false;
+    let bgmInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      startSoftBGM();
+    }
+
+    function playTone(freq = 520, type = 'sine', duration = 0.14, gainVal = 0.12) {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 'triangle', 0.12, 0.14);
+      setTimeout(() => playTone(659.25, 'triangle', 0.12, 0.14), 90);
+      setTimeout(() => playTone(783.99, 'triangle', 0.22, 0.15), 180);
+    }
+
+    function playErrorSound() {
+      playTone(220, 'sawtooth', 0.16, 0.12);
+      setTimeout(() => playTone(185, 'sawtooth', 0.22, 0.12), 110);
+    }
+
+    function startSoftBGM() {
+      if (bgmInterval) return;
+      const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
+      let step = 0;
+      bgmInterval = setInterval(() => {
+        if (!isMuted && audioCtx && audioCtx.state === 'running') {
+          playTone(notes[step % notes.length], 'sine', 0.75, 0.022);
+          step++;
+        }
+      }, 950);
+    }
+
+    function toggleAudio() {
+      initAudio();
+      isMuted = !isMuted;
+      const btn = document.getElementById('btn-audio');
+      btn.textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) playTone(600, 'sine', 0.1);
+    }
+
+    /* =========================================================================
+       2. STATE SISWA & NAVIGASI HALAMAN
+       ========================================================================= */
+    const state = {
+      nama: '',
+      absen: '',
+      quizScore: null
+    };
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const namaInput = document.getElementById('input-nama').value.trim();
+      const absenInput = document.getElementById('input-absen').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!namaInput || !absenInput) {
+        errBox.style.display = 'block';
+        playErrorSound();
+        return;
+      }
+
+      errBox.style.display = 'none';
+      state.nama = namaInput;
+      state.absen = absenInput;
+
+      document.getElementById('display-nama').textContent = state.nama;
+      document.getElementById('display-absen').textContent = state.absen;
+      document.getElementById('eval-student-info').textContent = `${state.nama} (No. Absen: ${state.absen})`;
+      document.getElementById('p1-name-label').textContent = `👤 ${state.nama}`;
+
+      initAudio();
+      playSuccessSound();
+
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-container').style.display = 'flex';
+      selectKomponenUtama('jantung', document.querySelector('.organ-btn'));
+      renderQuizQuestions();
+    }
+
+    function logoutStudent() {
+      playTone(440, 'sine', 0.12);
+      document.getElementById('app-container').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function switchPage(pageId, btnEl) {
+      playTone(540, 'sine', 0.09);
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    /* =========================================================================
+       3. INTERAKSI MATERI (KOMPONEN UTAMA & SIMULASI JALUR PEREDARAN)
+       ========================================================================= */
+    function switchMateriTab(tabId, btnEl) {
+      playTone(580, 'sine', 0.09);
+      document.querySelectorAll('.materi-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+
+      document.querySelectorAll('.materi-tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    const komponenUtamaData = {
+      jantung: {
+        title: '1. JANTUNG (Pompa Utama Tubuh)',
+        badge: 'Organ Muskular Berongga',
+        color: '#d92638',
+        desc: 'Jantung terletak di dalam rongga dada agak ke sebelah kiri. Berfungsi sebagai pompa utama yang mendorong darah ke seluruh tubuh secara terus-menerus. Jantung manusia memiliki 4 ruang: Serambi Kanan, Serambi Kiri, Bilik Kanan, dan Bilik Kiri.',
+        svg: `<svg width="190" height="170" viewBox="0 0 240 220" class="heartbeat-anim">
+                <path d="M88 20 L88 72 L106 72 L106 20 Z" fill="#1d5bbf"/>
+                <path d="M112 72 C112 24, 165 24, 165 65 L146 65 C146 44, 130 44, 130 72 Z" fill="#d92638"/>
+                <path d="M120 68 C85 45, 45 78, 56 125 C66 168, 114 195, 132 202 C152 190, 188 155, 184 112 C180 74, 146 54, 120 68 Z" fill="#d92638"/>
+                <path d="M112 85 Q104 128 92 165 M126 92 Q142 132 146 172" stroke="#fecdd3" stroke-width="4" fill="none"/>
+              </svg>`,
+        extra: `<div style="background:#fff5f6; padding:12px; border-radius:12px; border:1.5px solid #fecdd3; font-weight:700; font-size:0.95rem;">
+                  💡 <strong>Catatan Penting:</strong> Dinding bilik kiri lebih tebal daripada bilik kanan karena bertugas memompa darah kaya O₂ ke seluruh tubuh.
+                </div>`
+      },
+      pembuluh: {
+        title: '2. PEMBULUH DARAH (Jaringan Pipa Darah)',
+        badge: 'Arteri • Vena • Kapiler',
+        color: '#1d5bbf',
+        desc: 'Pembuluh darah adalah jaringan pipa elastis yang membawa darah dari dan ke jantung, serta menjangkau seluruh sel tubuh.',
+        svg: `<svg width="260" height="125" viewBox="0 0 280 120">
+                <rect x="10" y="15" width="260" height="24" rx="12" fill="#d92638"/>
+                <text x="140" y="31" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">ARTERI (Dari Jantung • Dinding Tebal)</text>
+                <rect x="10" y="50" width="260" height="24" rx="12" fill="#1d5bbf"/>
+                <text x="140" y="66" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">VENA (Menuju Jantung • Memiliki Katup)</text>
+                <rect x="30" y="86" width="220" height="16" rx="8" fill="#8b5cf6"/>
+                <text x="140" y="98" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">KAPILER (Sangat Halus • Pertukaran Zat)</text>
+              </svg>`,
+        extra: `<div class="vessel-sub-grid">
+                  <div class="vessel-pill" style="border-color:#fca5a5; background:#fff5f6;">
+                    <strong style="color:#b91c1c;">🔴 Arteri</strong>
+                    <p style="font-size:0.86rem; margin-top:4px; font-weight:600;">Membawa darah <strong>dari jantung</strong>.</p>
+                  </div>
+                  <div class="vessel-pill" style="border-color:#93c5fd; background:#eff6ff;">
+                    <strong style="color:#1d4ed8;">🔵 Vena</strong>
+                    <p style="font-size:0.86rem; margin-top:4px; font-weight:600;">Membawa darah <strong>menuju jantung</strong>.</p>
+                  </div>
+                  <div class="vessel-pill" style="border-color:#c4b5fd; background:#f5f3ff;">
+                    <strong style="color:#6d28d9;">🟣 Kapiler</strong>
+                    <p style="font-size:0.86rem; margin-top:4px; font-weight:600;">Pembuluh sangat halus <strong>tempat pertukaran zat</strong>.</p>
+                  </div>
+                </div>`
+      },
+      darah: {
+        title: '3. DARAH (Cairan Jaringan Pengangkut)',
+        badge: '55% Plasma & 45% Sel Darah',
+        color: '#b45309',
+        desc: 'Darah adalah cairan jaringan berwarna merah yang mengangkut oksigen, sari makanan, hormon, antibodi, serta mengangkut sisa metabolisme untuk dikeluarkan.',
+        svg: `<svg width="210" height="145" viewBox="0 0 210 145">
+                <circle cx="65" cy="72" r="32" fill="#d92638"/><circle cx="65" cy="72" r="14" fill="#991b1b"/>
+                <circle cx="135" cy="52" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/>
+                <circle cx="135" cy="52" r="10" fill="#4338ca"/>
+                <polygon points="135,90 142,104 156,104 145,112 150,126 135,118 120,126 125,112 114,104 128,104" fill="#7c3aed"/>
+              </svg>`,
+        extra: `<div style="background:#fffbeb; padding:12px; border-radius:12px; border:1.5px solid #fcd34d; font-weight:700; font-size:0.95rem;">
+                  🩸 Darah tersusun atas 4 bagian utama: <strong>Eritrosit</strong>, <strong>Leukosit</strong>, <strong>Trombosit</strong>, dan <strong>Plasma Darah</strong>.
+                </div>`
+      }
+    };
+
+    function selectKomponenUtama(key, btnEl) {
+      playTone(620, 'sine', 0.1);
+      document.querySelectorAll('.organ-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const data = komponenUtamaData[key];
+      const box = document.getElementById('komponen-detail-box');
+      box.innerHTML = `
+        <div>
+          <span style="background:${data.color}; color:#fff; padding:5px 14px; border-radius:999px; font-size:0.85rem; font-weight:800;">${data.badge}</span>
+          <h2 style="color:${data.color}; font-size:1.5rem; margin:10px 0 8px;">${data.title}</h2>
+          <p style="font-size:1.02rem; line-height:1.55; color:#2b3545; font-weight:600;">${data.desc}</p>
+        </div>
+        <div style="display:flex; justify-content:center; align-items:center; margin:8px 0;">
+          ${data.svg}
+        </div>
+        ${data.extra}
+      `;
+    }
+
+    function setCirculationMode(mode, btnEl) {
+      playTone(660, 'triangle', 0.12);
+      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active-mode'));
+      btnEl.classList.add('active-mode');
+
+      const pKecil = document.getElementById('path-kecil');
+      const pBesar = document.getElementById('path-besar');
+      const label = document.getElementById('sim-status-label');
+
+      if (mode === 'kecil') {
+        pKecil.style.opacity = '1';
+        pBesar.style.opacity = '0.14';
+        label.textContent = '1️⃣ Peredaran Darah Kecil (Jantung → Paru-paru → Jantung)';
+      } else if (mode === 'besar') {
+        pKecil.style.opacity = '0.14';
+        pBesar.style.opacity = '1';
+        label.textContent = '2️⃣ Peredaran Darah Besar (Jantung → Seluruh Tubuh → Jantung)';
+      } else {
+        pKecil.style.opacity = '1';
+        pBesar.style.opacity = '1';
+        label.textContent = '🔄 Semua Jalur Peredaran Darah Aktif';
+      }
+    }
+
+    /* =========================================================================
+       4. GAME EDUKASI (MODE 1 PLAYER & 2 PLAYER SPLIT-SCREEN LAYAR PID)
+       ========================================================================= */
+    let playerMode = 1; // 1 atau 2
+    let currentGameType = null;
+    let gameTimer = null;
+    let timeLeft = 60;
+    let pScores = { 1: 0, 2: 0 };
+    let pIndices = { 1: 0, 2: 0 };
+    let pPuzzleProgress = { 1: [], 2: [] };
+
+    const quizBank = [
+      { q: 'Pompa utama yang mendorong darah ke seluruh tubuh secara terus-menerus adalah...', opts: ['Paru-paru', 'Jantung', 'Hati', 'Ginjal'], ans: 1 },
+      { q: 'Pembuluh darah yang membawa darah keluar DARI jantung disebut...', opts: ['Vena', 'Kapiler', 'Arteri', 'Limfa'], ans: 2 },
+      { q: 'Pembuluh darah sangat halus tempat terjadinya pertukaran zat adalah...', opts: ['Aorta', 'Kapiler', 'Vena Kava', 'Arteri Pulmonalis'], ans: 1 },
+      { q: 'Sel darah merah (eritrosit) berwarna merah karena mengandung...', opts: ['Plasma', 'Antibodi', 'Hemoglobin', 'Fibrinogen'], ans: 2 },
+      { q: 'Komponen darah yang berperan melawan kuman, virus, dan zat asing adalah...', opts: ['Leukosit', 'Eritrosit', 'Trombosit', 'Plasma Darah'], ans: 0 },
+      { q: 'Bagian darah yang berfungsi dalam pembekuan darah saat luka adalah...', opts: ['Eritrosit', 'Trombosit', 'Leukosit', 'Hemoglobin'], ans: 1 },
+      { q: 'Jantung orang dewasa memompa darah sekitar ... liter setiap menit.', opts: ['1 liter', '5 liter', '15 liter', '50 liter'], ans: 1 },
+      { q: 'Darah kaya O₂ dari paru-paru kembali ke serambi kiri jantung melalui...', opts: ['Vena pulmonalis', 'Arteri pulmonalis', 'Vena kava', 'Aorta'], ans: 0 },
+      { q: 'Ruang jantung yang memompa darah kaya O₂ ke seluruh tubuh adalah...', opts: ['Serambi kanan', 'Bilik kanan', 'Serambi kiri', 'Bilik kiri'], ans: 3 },
+      { q: 'Komposisi plasma darah dalam darah manusia adalah sekitar...', opts: ['10%', '25%', '55%', '90%'], ans: 2 }
+    ];
+
+    const imageBank = [
+      {
+        clue: 'Sel darah berbentuk bikonkaf tanpa inti yang mengangkut oksigen (O₂)',
+        ans: 'Eritrosit',
+        choices: [
+          { name: 'Eritrosit', svg: '<circle cx="25" cy="25" r="18" fill="#d92638"/><circle cx="25" cy="25" r="8" fill="#991b1b"/>' },
+          { name: 'Leukosit', svg: '<circle cx="25" cy="25" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><circle cx="25" cy="25" r="8" fill="#6d28d9"/>' },
+          { name: 'Trombosit', svg: '<polygon points="25,5 30,18 45,18 33,27 38,42 25,33 12,42 17,27 5,18 20,18" fill="#7c3aed"/>' },
+          { name: 'Plasma', svg: '<circle cx="20" cy="22" r="11" fill="#f59e0b"/><circle cx="32" cy="30" r="10" fill="#fbbf24"/>' }
+        ]
+      },
+      {
+        clue: 'Keping darah tak beraturan yang menutup luka lewat pembekuan darah',
+        ans: 'Trombosit',
+        choices: [
+          { name: 'Eritrosit', svg: '<circle cx="25" cy="25" r="18" fill="#d92638"/><circle cx="25" cy="25" r="8" fill="#991b1b"/>' },
+          { name: 'Leukosit', svg: '<circle cx="25" cy="25" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><circle cx="25" cy="25" r="8" fill="#6d28d9"/>' },
+          { name: 'Trombosit', svg: '<polygon points="25,5 30,18 45,18 33,27 38,42 25,33 12,42 17,27 5,18 20,18" fill="#7c3aed"/>' },
+          { name: 'Plasma', svg: '<circle cx="20" cy="22" r="11" fill="#f59e0b"/><circle cx="32" cy="30" r="10" fill="#fbbf24"/>' }
+        ]
+      },
+      {
+        clue: 'Sel darah putih berinti yang bertugas membasmi kuman & virus penyakit',
+        ans: 'Leukosit',
+        choices: [
+          { name: 'Eritrosit', svg: '<circle cx="25" cy="25" r="18" fill="#d92638"/><circle cx="25" cy="25" r="8" fill="#991b1b"/>' },
+          { name: 'Leukosit', svg: '<circle cx="25" cy="25" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><circle cx="25" cy="25" r="8" fill="#6d28d9"/>' },
+          { name: 'Trombosit', svg: '<polygon points="25,5 30,18 45,18 33,27 38,42 25,33 12,42 17,27 5,18 20,18" fill="#7c3aed"/>' },
+          { name: 'Plasma', svg: '<circle cx="20" cy="22" r="11" fill="#f59e0b"/><circle cx="32" cy="30" r="10" fill="#fbbf24"/>' }
+        ]
+      },
+      {
+        clue: 'Cairan kekuningan (55% darah) pembawa nutrisi, hormon, dan antibodi',
+        ans: 'Plasma',
+        choices: [
+          { name: 'Eritrosit', svg: '<circle cx="25" cy="25" r="18" fill="#d92638"/><circle cx="25" cy="25" r="8" fill="#991b1b"/>' },
+          { name: 'Leukosit', svg: '<circle cx="25" cy="25" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><circle cx="25" cy="25" r="8" fill="#6d28d9"/>' },
+          { name: 'Trombosit', svg: '<polygon points="25,5 30,18 45,18 33,27 38,42 25,33 12,42 17,27 5,18 20,18" fill="#7c3aed"/>' },
+          { name: 'Plasma', svg: '<circle cx="20" cy="22" r="11" fill="#f59e0b"/><circle cx="32" cy="30" r="10" fill="#fbbf24"/>' }
+        ]
+      }
+    ];
+
+    const puzzleBank = [
+      {
+        title: 'Susun Urutan Peredaran Darah KECIL (4 Langkah):',
+        steps: [
+          '1. Bilik Kanan memompa darah kaya CO₂',
+          '2. Menuju Paru-paru lewat arteri pulmonalis',
+          '3. Di paru-paru CO₂ dilepas & O₂ diserap',
+          '4. Darah kaya O₂ masuk Serambi Kiri'
+        ]
+      },
+      {
+        title: 'Susun Urutan Peredaran Darah BESAR (4 Langkah):',
+        steps: [
+          '1. Bilik Kiri memompa darah kaya O₂',
+          '2. Mengalir ke Seluruh Tubuh via arteri',
+          '3. Sel tubuh menyerap O₂ & melepas CO₂',
+          '4. Darah kaya CO₂ kembali ke Serambi Kanan'
+        ]
+      }
+    ];
+
+    const sortBank = [
+      { item: 'Darah di Bilik Kiri Jantung', cat: 'O2' },
+      { item: 'Darah di Bilik Kanan Jantung', cat: 'CO2' },
+      { item: 'Darah di Vena Pulmonalis', cat: 'O2' },
+      { item: 'Darah di Arteri Pulmonalis', cat: 'CO2' },
+      { item: 'Darah di Aorta menuju Seluruh Tubuh', cat: 'O2' },
+      { item: 'Darah di Vena Kava menuju Serambi Kanan', cat: 'CO2' },
+      { item: 'Darah yang baru keluar dari Paru-paru', cat: 'O2' },
+      { item: 'Darah yang kembali dari Sel Tubuh', cat: 'CO2' }
+    ];
+
+    function setGamePlayerMode(mode) {
+      playTone(580, 'sine', 0.1);
+      playerMode = mode;
+      document.getElementById('btn-mode-1p').classList.toggle('active', mode === 1);
+      document.getElementById('btn-mode-2p').classList.toggle('active', mode === 2);
+
+      if (currentGameType) {
+        startMiniGame(currentGameType);
+      }
+    }
+
+    function startMiniGame(type) {
+      playSuccessSound();
+      currentGameType = type;
+      pScores = { 1: 0, 2: 0 };
+      pIndices = { 1: 0, 2: 0 };
+      pPuzzleProgress = { 1: [], 2: [] };
+      timeLeft = 60;
+
+      document.getElementById('p1-score').textContent = '0';
+      document.getElementById('p2-score').textContent = '0';
+      document.getElementById('game-menu-grid').style.display = 'none';
+      document.getElementById('btn-back-games').style.display = 'inline-flex';
+      document.getElementById('game-timer-pill').style.display = 'inline-block';
+      document.getElementById('game-timer-val').textContent = timeLeft;
+
+      const arena = document.getElementById('game-arena');
+      arena.classList.add('active');
+      arena.classList.toggle('mode-1p', playerMode === 1);
+      arena.classList.toggle('mode-2p', playerMode === 2);
+
+      document.getElementById('board-p2').style.display = playerMode === 2 ? 'flex' : 'none';
+
+      renderPlayerGameTurn(1);
+      if (playerMode === 2) renderPlayerGameTurn(2);
+
+      clearInterval(gameTimer);
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('game-timer-val').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          finishMiniGame();
+        }
+      }, 1000);
+    }
+
+    function exitCurrentGame() {
+      clearInterval(gameTimer);
+      currentGameType = null;
+      document.getElementById('game-arena').classList.remove('active');
+      document.getElementById('game-menu-grid').style.display = 'grid';
+      document.getElementById('btn-back-games').style.display = 'none';
+      document.getElementById('game-timer-pill').style.display = 'none';
+    }
+
+    function renderPlayerGameTurn(pNum) {
+      const container = document.getElementById(`p${pNum}-content`);
+      const idx = pIndices[pNum];
+
+      if (currentGameType === 'adu-cepat') {
+        const item = quizBank[idx % quizBank.length];
+        container.innerHTML = `
+          <div class="game-prompt-box">${item.q}</div>
+          <div class="game-options-grid">
+            ${item.opts.map((opt, i) => `
+              <button class="game-opt-btn" onclick="handleAduCepat(${pNum}, ${i}, ${item.ans}, this)">
+                <span style="font-size:0.85rem; color:#64748b;">Pilihan ${['A','B','C','D'][i]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentGameType === 'pilih-gambar') {
+        const item = imageBank[idx % imageBank.length];
+        container.innerHTML = `
+          <div class="game-prompt-box">${item.clue}</div>
+          <div class="game-options-grid">
+            ${item.choices.map(ch => `
+              <button class="game-opt-btn" onclick="handlePilihGambar(${pNum}, '${ch.name}', '${item.ans}', this)">
+                <svg width="54" height="54" viewBox="0 0 50 50">${ch.svg}</svg>
+                <span>${ch.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentGameType === 'susun-puzzle') {
+        const puz = puzzleBank[idx % puzzleBank.length];
+        const progress = pPuzzleProgress[pNum];
+        const shuffled = [...puz.steps].sort((a, b) => a.localeCompare(b));
+        container.innerHTML = `
+          <div class="game-prompt-box" style="min-height:50px; font-size:1rem;">${puz.title}</div>
+          <div class="puzzle-slots">
+            ${[0,1,2,3].map(slotIdx => `
+              <div class="puzzle-slot ${progress[slotIdx] ? 'filled' : ''}">
+                <span>${progress[slotIdx] ? '✅ ' + progress[slotIdx] : `Langkah ke-${slotIdx + 1} (Sentuh potongan di bawah)`}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="puzzle-pieces">
+            ${shuffled.map(stepText => {
+              const used = progress.includes(stepText);
+              return `<button class="puzzle-piece-btn" ${used ? 'disabled' : ''} onclick="handlePuzzleStep(${pNum}, '${stepText.replace(/'/g, "\\'")}')">${stepText}</button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (currentGameType === 'sortir-cepat') {
+        const item = sortBank[idx % sortBank.length];
+        container.innerHTML = `
+          <div class="game-prompt-box" style="font-size:1.25rem;">${item.item}</div>
+          <div class="game-options-grid" style="grid-template-columns: 1fr 1fr;">
+            <button class="game-opt-btn" style="border-color:#ef4444; background:#fff5f6;" onclick="handleSortir(${pNum}, 'O2', '${item.cat}', this)">
+              <span style="font-size:2.4rem;">🔴</span>
+              <span style="color:#b91c1c; font-size:1.1rem;">Kaya Oksigen (O₂)</span>
+            </button>
+            <button class="game-opt-btn" style="border-color:#3b82f6; background:#eff6ff;" onclick="handleSortir(${pNum}, 'CO2', '${item.cat}', this)">
+              <span style="font-size:2.4rem;">🔵</span>
+              <span style="color:#1d4ed8; font-size:1.1rem;">Kaya Karbon Dioksida (CO₂)</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function addPlayerScore(pNum, pts) {
+      pScores[pNum] = Math.max(0, pScores[pNum] + pts);
+      document.getElementById(`p${pNum}-score`).textContent = pScores[pNum];
+    }
+
+    function handleAduCepat(pNum, chosen, correct, btnEl) {
+      if (chosen === correct) {
+        btnEl.classList.add('correct');
+        playSuccessSound();
+        addPlayerScore(pNum, 10);
+        setTimeout(() => {
+          pIndices[pNum]++;
+          renderPlayerGameTurn(pNum);
+        }, 280);
+      } else {
+        btnEl.classList.add('wrong');
+        playErrorSound();
+        addPlayerScore(pNum, -3);
+      }
+    }
+
+    function handlePilihGambar(pNum, chosen, correct, btnEl) {
+      if (chosen === correct) {
+        btnEl.classList.add('correct');
+        playSuccessSound();
+        addPlayerScore(pNum, 15);
+        setTimeout(() => {
+          pIndices[pNum]++;
+          renderPlayerGameTurn(pNum);
+        }, 280);
+      } else {
+        btnEl.classList.add('wrong');
+        playErrorSound();
+        addPlayerScore(pNum, -5);
+      }
+    }
+
+    function handlePuzzleStep(pNum, stepText) {
+      const idx = pIndices[pNum];
+      const puz = puzzleBank[idx % puzzleBank.length];
+      const expectedStep = puz.steps[pPuzzleProgress[pNum].length];
+
+      if (stepText === expectedStep) {
+        playTone(640, 'triangle', 0.12);
+        pPuzzleProgress[pNum].push(stepText);
+        addPlayerScore(pNum, 10);
+
+        if (pPuzzleProgress[pNum].length === puz.steps.length) {
+          playSuccessSound();
+          addPlayerScore(pNum, 20);
+          setTimeout(() => {
+            pPuzzleProgress[pNum] = [];
+            pIndices[pNum]++;
+            renderPlayerGameTurn(pNum);
+          }, 450);
+        } else {
+          renderPlayerGameTurn(pNum);
+        }
+      } else {
+        playErrorSound();
+        addPlayerScore(pNum, -5);
+      }
+    }
+
+    function handleSortir(pNum, chosenCat, correctCat, btnEl) {
+      if (chosenCat === correctCat) {
+        btnEl.classList.add('correct');
+        playSuccessSound();
+        addPlayerScore(pNum, 10);
+        setTimeout(() => {
+          pIndices[pNum]++;
+          renderPlayerGameTurn(pNum);
+        }, 240);
+      } else {
+        btnEl.classList.add('wrong');
+        playErrorSound();
+        addPlayerScore(pNum, -3);
+      }
+    }
+
+    function finishMiniGame() {
+      clearInterval(gameTimer);
+      playSuccessSound();
+
+      let resultHTML = '';
+      if (playerMode === 1) {
+        resultHTML = `
+          <div style="font-size:3.5rem;">🏆</div>
+          <h2 style="font-size:1.8rem; color:var(--red-dark); margin:8px 0;">Permainan Selesai!</h2>
+          <p style="font-size:1.1rem; font-weight:700;">Hebat, <strong>${state.nama}</strong>! Skor akhir kamu:</p>
+          <div style="font-size:3.5rem; font-weight:900; color:var(--blue-vein); margin:10px 0;">${pScores[1]} Poin</div>
+        `;
+      } else {
+        const winner = pScores[1] > pScores[2] ? `🏆 Pemenang: ${state.nama} (Pemain 1)!`
+                     : pScores[2] > pScores[1] ? '🏆 Pemenang: Pemain 2 (Kanan)!'
+                     : '🤝 Hasil Seri! Keduanya Hebat!';
+        resultHTML = `
+          <div style="font-size:3.5rem;">🎉</div>
+          <h2 style="font-size:1.7rem; color:var(--red-dark); margin:8px 0;">${winner}</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0;">
+            <div style="background:#eff6ff; padding:14px; border-radius:14px; border:2px solid #2563eb;">
+              <div style="font-weight:800; color:#1d4ed8;">👤 ${state.nama}</div>
+              <div style="font-size:2.4rem; font-weight:900;">${pScores[1]}</div>
+            </div>
+            <div style="background:#fff5f6; padding:14px; border-radius:14px; border:2px solid #d92638;">
+              <div style="font-weight:800; color:#b91c1c;">👥 Pemain 2</div>
+              <div style="font-size:2.4rem; font-weight:900;">${pScores[2]}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      openModal(`
+        ${resultHTML}
+        <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="closeModal(); exitCurrentGame();">
+          🎮 Kembali ke Menu Game
+        </button>
+      `);
+    }
+
+    /* =========================================================================
+       5. SOAL LATIHAN (10 PILIHAN GANDA & 5 ISIAN SINGKAT)
+       ========================================================================= */
+    const pgQuestions = [
+      {
+        q: '1. Fungsi utama sistem peredaran darah pada manusia adalah...',
+        opts: [
+          'Mengedarkan oksigen, sari makanan, hormon, dan mengangkut sisa metabolisme',
+          'Menghasilkan sel darah merah di dalam rongga paru-paru',
+          'Mencerna makanan secara mekanik dan kimiawi di lambung',
+          'Mengatur gerak refleks tubuh melalui sumsum tulang belakang'
+        ],
+        ans: 0,
+        exp: 'Sistem peredaran darah mengedarkan darah berisi O₂, sari makanan, hormon ke seluruh tubuh serta membawa sisa metabolisme (CO₂).'
+      },
+      {
+        q: '2. Jantung orang dewasa dalam kondisi normal mampu memompa darah sekitar...',
+        opts: [
+          '1 liter per menit atau 1.000 liter per hari',
+          '5 liter per menit atau lebih dari 7.000 liter per hari',
+          '10 liter per menit atau 12.000 liter per hari',
+          '2 liter per menit atau 2.500 liter per hari'
+        ],
+        ans: 1,
+        exp: 'Sesuai fakta medis, jantung orang dewasa memompa sekitar 5 liter darah setiap menit (>7.000 liter/hari).'
+      },
+      {
+        q: '3. Pembuluh darah yang berfungsi membawa darah keluar DARI jantung disebut...',
+        opts: ['Vena', 'Kapiler', 'Arteri', 'Venula'],
+        ans: 2,
+        exp: 'Arteri (pembuluh nadi) membawa darah meninggalkan jantung menuju ke seluruh tubuh atau paru-paru.'
+      },
+      {
+        q: '4. Tempat terjadinya pertukaran oksigen, sari makanan, dan zat sisa secara langsung dengan sel tubuh adalah...',
+        opts: ['Aorta', 'Vena Kava', 'Arteri Pulmonalis', 'Pembuluh Kapiler'],
+        ans: 3,
+        exp: 'Kapiler adalah pembuluh darah yang sangat halus dan berdinding tipis sebagai tempat pertukaran zat.'
+      },
+      {
+        q: '5. Warna merah pada darah manusia disebabkan oleh adanya protein pengikat oksigen di dalam eritrosit yang bernama...',
+        opts: ['Antibodi', 'Hemoglobin', 'Fibrinogen', 'Albumin'],
+        ans: 1,
+        exp: 'Hemoglobin di dalam eritrosit memberi warna merah pada darah dan berfungsi mengikat oksigen.'
+      },
+      {
+        q: '6. Komponen darah yang berperan dalam sistem kekebalan tubuh untuk melawan kuman dan virus adalah...',
+        opts: ['Eritrosit', 'Trombosit', 'Leukosit', 'Plasma Darah'],
+        ans: 2,
+        exp: 'Leukosit (sel darah putih) berfungsi dalam sistem imun untuk melawan kuman, virus, dan benda asing.'
+      },
+      {
+        q: '7. Ketika terjadi luka pada kulit, komponen darah yang segera bekerja membekukan darah agar tidak terus mengalir adalah...',
+        opts: ['Trombosit', 'Eritrosit', 'Leukosit', 'Hemoglobin'],
+        ans: 0,
+        exp: 'Trombosit (keping darah) berperan penting dalam proses pembekuan darah saat pembuluh darah terluka.'
+      },
+      {
+        q: '8. Urutan jalur Peredaran Darah Kecil yang benar adalah...',
+        opts: [
+          'Bilik kiri → Seluruh tubuh → Serambi kanan',
+          'Bilik kanan → Paru-paru → Serambi kiri',
+          'Serambi kiri → Paru-paru → Bilik kanan',
+          'Bilik kanan → Seluruh tubuh → Serambi kiri'
+        ],
+        ans: 1,
+        exp: 'Peredaran darah kecil: Bilik kanan memompa darah kaya CO₂ ke paru-paru, lalu darah kaya O₂ kembali ke serambi kiri.'
+      },
+      {
+        q: '9. Pembuluh darah yang membawa darah kaya oksigen (O₂) dari paru-paru kembali ke serambi kiri jantung adalah...',
+        opts: ['Arteri pulmonalis', 'Vena kava superior', 'Vena pulmonalis', 'Aorta'],
+        ans: 2,
+        exp: 'Vena pulmonalis adalah satu-satunya vena yang membawa darah kaya O₂ dari paru-paru menuju serambi kiri jantung.'
+      },
+      {
+        q: '10. Berikut ini merupakan upaya yang tepat untuk menjaga kesehatan sistem peredaran darah, KECUALI...',
+        opts: [
+          'Olahraga teratur minimal 30 menit setiap hari',
+          'Mengonsumsi makanan tinggi serat dan rendah lemak jenuh',
+          'Sering mengonsumsi makanan tinggi lemak jenuh dan merokok',
+          'Minum air putih yang cukup serta mengelola stres dengan baik'
+        ],
+        ans: 2,
+        exp: 'Merokok dan konsumsi lemak jenuh berlebih justru merusak pembuluh darah dan memicu penyumbatan.'
+      }
+    ];
+
+    const isianQuestions = [
+      {
+        q: '11. Komposisi darah manusia terdiri dari sekitar 45% sel darah dan 55% berupa cairan yang disebut...',
+        keywords: ['plasma', 'plasma darah'],
+        ansText: 'Plasma darah (55%)'
+      },
+      {
+        q: '12. Ruang jantung yang memompa darah kaya oksigen (O₂) ke seluruh tubuh melalui arteri adalah...',
+        keywords: ['bilik kiri', 'ventrikel kiri'],
+        ansText: 'Bilik kiri'
+      },
+      {
+        q: '13. Pembuluh darah yang berfungsi membawa darah menuju kembali ke jantung disebut...',
+        keywords: ['vena', 'pembuluh balik'],
+        ansText: 'Vena (pembuluh balik)'
+      },
+      {
+        q: '14. Di dalam paru-paru pada peredaran darah kecil, gas yang dilepaskan oleh darah adalah...',
+        keywords: ['co2', 'karbon dioksida', 'karbondioksida'],
+        ansText: 'Karbon dioksida (CO₂)'
+      },
+      {
+        q: '15. Durasi minimal olahraga teratur setiap hari yang dianjurkan untuk menjaga kesehatan jantung adalah ... menit.',
+        keywords: ['30', 'tiga puluh'],
+        ansText: '30 menit'
+      }
+    ];
+
+    function renderQuizQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      let html = `<h2 style="color:var(--red-dark); font-size:1.3rem;">Bagian A: Soal Pilihan Ganda (10 Soal)</h2>`;
+
+      pgQuestions.forEach((item, idx) => {
+        html += `
+          <div class="soal-card" id="pg-card-${idx}">
+            <div class="soal-q">${item.q}</div>
+            <div class="pg-options">
+              ${item.opts.map((opt, oIdx) => `
+                <label class="pg-label">
+                  <input type="radio" name="pg_${idx}" value="${oIdx}">
+                  <span><strong>${['A','B','C','D'][oIdx]}.</strong> ${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="pembahasan-tag" id="pg-exp-${idx}"></div>
+          </div>
+        `;
+      });
+
+      html += `<h2 style="color:var(--blue-dark); font-size:1.3rem; margin-top:0.6rem;">Bagian B: Soal Isian Singkat (5 Soal)</h2>`;
+
+      isianQuestions.forEach((item, idx) => {
+        html += `
+          <div class="soal-card" id="isian-card-${idx}">
+            <div class="soal-q">${item.q}</div>
+            <input type="text" id="isian-input-${idx}" class="isian-input" placeholder="Ketik jawaban singkat di sini..." autocomplete="off" />
+            <div class="pembahasan-tag" id="isian-exp-${idx}"></div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function gradeQuiz() {
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+
+      pgQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="pg_${idx}"]:checked`);
+        const expEl = document.getElementById(`pg-exp-${idx}`);
+        if (selected && parseInt(selected.value) === item.ans) {
+          pgCorrect++;
+          expEl.className = 'pembahasan-tag benar';
+          expEl.innerHTML = `✅ Benar! ${item.exp}`;
+        } else {
+          expEl.className = 'pembahasan-tag salah';
+          expEl.innerHTML = `❌ Kurang tepat. Jawaban benar: <strong>${['A','B','C','D'][item.ans]}</strong>. ${item.exp}`;
+        }
+      });
+
+      isianQuestions.forEach((item, idx) => {
+        const val = document.getElementById(`isian-input-${idx}`).value.trim().toLowerCase();
+        const expEl = document.getElementById(`isian-exp-${idx}`);
+        const isMatch = val.length > 0 && item.keywords.some(kw => val.includes(kw));
+
+        if (isMatch) {
+          isianCorrect++;
+          expEl.className = 'pembahasan-tag benar';
+          expEl.innerHTML = `✅ Benar! Kunci jawaban: <strong>${item.ansText}</strong>`;
+        } else {
+          expEl.className = 'pembahasan-tag salah';
+          expEl.innerHTML = `❌ Belum tepat. Jawaban yang diharapkan: <strong>${item.ansText}</strong>`;
+        }
+      });
+
+      const totalScore = (pgCorrect * 7) + (isianCorrect * 6);
+      state.quizScore = totalScore;
+
+      document.getElementById('eval-score-box').style.display = 'block';
+      document.getElementById('eval-total-score').textContent = totalScore;
+      document.getElementById('eval-detail-summary').textContent = `PG Benar: ${pgCorrect}/10 • Isian Benar: ${isianCorrect}/5`;
+
+      playSuccessSound();
+    }
+
+    function resetQuiz() {
+      playTone(480, 'sine', 0.1);
+      document.getElementById('eval-score-box').style.display = 'none';
+      renderQuizQuestions();
+    }
+
+    /* =========================================================================
+       6. REFLEKSI PEMBELAJARAN
+       ========================================================================= */
+    function selectEmoji(btnEl, label) {
+      playTone(620, 'sine', 0.08);
+      const group = btnEl.parentElement;
+      group.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+      btnEl.classList.add('selected');
+      group.dataset.selectedLabel = label;
+    }
+
+    function showReflectionCard() {
+      playSuccessSound();
+      const learned = document.getElementById('ref-learned').value.trim() || 'Memahami fungsi jantung, pembuluh darah, komponen darah, serta jalur peredaran darah kecil dan besar.';
+      const action = document.getElementById('ref-action').value.trim() || 'Rutin berolahraga 30 menit setiap hari, makan bergizi seimbang, dan minum air putih yang cukup.';
+
+      const habits = Array.from(document.querySelectorAll('.habit-cb:checked')).map(cb => cb.value);
+
+      const ratings = Array.from(document.querySelectorAll('.emoji-group')).map(grp => {
+        const topic = grp.dataset.topic;
+        const selectedBtn = grp.querySelector('.emoji-btn.selected');
+        return `<li><strong>${topic}:</strong> ${selectedBtn ? selectedBtn.textContent : '🤩'}</li>`;
+      }).join('');
+
+      openModal(`
+        <div style="text-align:left; background:linear-gradient(135deg, #fff5f6, #eff6ff); padding:1.4rem; border-radius:18px; border:2.5px solid #1d5bbf;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #cbd5e1; padding-bottom:8px; margin-bottom:10px;">
+            <div>
+              <span style="font-size:0.8rem; font-weight:800; color:#d92638;">KARTU REFLEKSI IPA KELAS 8</span>
+              <h3 style="font-size:1.3rem; color:#0f172a;">${state.nama} (Absen ${state.absen})</h3>
+            </div>
+            <div style="background:#169c65; color:#fff; padding:6px 12px; border-radius:10px; font-weight:800; font-size:0.9rem;">
+              Skor Latihan: ${state.quizScore !== null ? state.quizScore : '-'}
+            </div>
+          </div>
+
+          <p style="font-size:0.92rem; margin-bottom:6px;"><strong>📊 Pemahaman Materi:</strong></p>
+          <ul style="margin-left:18px; font-size:0.9rem; margin-bottom:10px;">${ratings}</ul>
+
+          <p style="font-size:0.92rem;"><strong>💡 Hal Baru yang Dipelajari:</strong><br><span style="color:#334155;">"${learned}"</span></p>
+          <p style="font-size:0.92rem; margin-top:8px;"><strong>💚 Komitmen Kesehatan Jantung (${habits.length}/5):</strong><br><span style="color:#065f46;">"${action}"</span></p>
+        </div>
+
+        <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="closeModal()">
+          ✅ Selesai & Tutup Kartu
+        </button>
+      `);
+    }
+
+    /* =========================================================================
+       7. MODAL HELPER
+       ========================================================================= */
+    function openModal(innerHTML) {
+      document.getElementById('modal-content-box').innerHTML = innerHTML;
+      document.getElementById('global-modal').classList.add('show');
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === 'global-modal') {
+        document.getElementById('global-modal').classList.remove('show');
+      }
+    }
+  </script>
+</body>
+</html>
